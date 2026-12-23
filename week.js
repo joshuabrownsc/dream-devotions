@@ -5,10 +5,16 @@
    Each week, update:
    - dateRange and season (the liturgical week, for example
      "Fourth Week of Advent" or "First Week of Lent")
+   - significance (what this time of year means in the
+     liturgical calendar, in plain common language)
    - collect (the collect for that Sunday, from the 1979
      Book of Common Prayer)
    - days (Sunday through Saturday, with the Daily Office
-     readings and psalms appointed for each day)
+     readings and psalms appointed for each day; references
+     only, never the full scripture text)
+   - collects on a day (only when that day has its own
+     collect in the Prayer Book, such as Christmas Eve,
+     Christmas Day, or a saint's day)
 
    Daily Office Lectionary, 1979 Book of Common Prayer:
    Year One begins on the First Sunday of Advent before an
@@ -21,6 +27,7 @@ const WEEK = {
   dateRange: "December 20 to 26, 2026",
   season: "Fourth Week of Advent, into Christmas",
   intro: "Pray the week with the church. Read a little each day, morning or evening, and let the collect carry you through the week.",
+  significance: "This is the last week of Advent, the season when the church waits and gets ready for Jesus to come. For four weeks we have been slowing down, praying, and making room, the way you would get your home ready for someone you love who is on the way. This week the waiting ends. On Christmas Eve and Christmas Day we celebrate that God came to us as a baby, Jesus, born in Bethlehem. Then, the very next day, the church remembers Saint Stephen, the first person killed for following Jesus. That may sound strange right after Christmas, but it tells the truth about why Jesus came. His birth is the start of a whole new life, and following him is worth everything.",
 
   collect: {
     title: "Collect for the Fourth Sunday of Advent",
@@ -83,6 +90,13 @@ const WEEK = {
       date: "2026-12-24",
       dateLabel: "December 24, 2026",
       label: "Christmas Eve",
+      collects: [
+        {
+          title: "Collect for Christmas Eve",
+          text: "O God, you have caused this holy night to shine with the brightness of the true Light: Grant that we, who have known the mystery of that Light on earth, may also enjoy him perfectly in heaven; where with you and the Holy Spirit he lives and reigns, one God, in glory everlasting.",
+          source: "The Book of Common Prayer (1979), page 212."
+        }
+      ],
       psalms: { morning: "45, 46", evening: "89:1-29" },
       readings: [
         { kind: "Old Testament", reference: "Isaiah 35:1-10" },
@@ -98,6 +112,24 @@ const WEEK = {
       date: "2026-12-25",
       dateLabel: "December 25, 2026",
       label: "Christmas Day, the Nativity of Our Lord",
+      collectsNote: "The Prayer Book gives three collects for Christmas Day. Pray one, or pray all three through the day.",
+      collects: [
+        {
+          title: "Collect for Christmas Day",
+          text: "O God, you make us glad by the yearly festival of the birth of your only Son Jesus Christ: Grant that we, who joyfully receive him as our Redeemer, may with sure confidence behold him when he comes to be our Judge; who lives and reigns with you and the Holy Spirit, one God, now and for ever.",
+          source: "The Book of Common Prayer (1979), page 212."
+        },
+        {
+          title: "Or this collect",
+          text: "O God, you have caused this holy night to shine with the brightness of the true Light: Grant that we, who have known the mystery of that Light on earth, may also enjoy him perfectly in heaven; where with you and the Holy Spirit he lives and reigns, one God, in glory everlasting.",
+          source: "The Book of Common Prayer (1979), page 212."
+        },
+        {
+          title: "Or this collect",
+          text: "Almighty God, you have given your only-begotten Son to take our nature upon him, and to be born this day of a pure virgin: Grant that we, who have been born again and made your children by adoption and grace, may daily be renewed by your Holy Spirit; through our Lord Jesus Christ, to whom with you and the same Spirit be honor and glory, now and for ever.",
+          source: "The Book of Common Prayer (1979), page 213."
+        }
+      ],
       psalms: { morning: "2, 85", evening: "110:1-5, 132" },
       readings: [
         { kind: "Old Testament", reference: "Zechariah 2:10-13" },
@@ -110,6 +142,13 @@ const WEEK = {
       date: "2026-12-26",
       dateLabel: "December 26, 2026",
       label: "Saint Stephen, Deacon and Martyr",
+      collects: [
+        {
+          title: "Collect for Saint Stephen",
+          text: "We give you thanks, O Lord of glory, for the example of the first martyr Stephen, who looked up to heaven and prayed for his persecutors to your Son Jesus Christ, who stands at your right hand; where he lives and reigns with you and the Holy Spirit, one God, in glory everlasting.",
+          source: "The Book of Common Prayer (1979), page 237."
+        }
+      ],
       psalms: { morning: "28, 30", evening: "118" },
       readings: [
         { kind: "Morning, Old Testament", reference: "2 Chronicles 24:17-22" },
