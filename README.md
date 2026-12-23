@@ -27,7 +27,7 @@ Daily Office Lectionary cycle: Year One begins on the First Sunday of Advent bef
 
 ## Hosting
 
-Static site, no build step. GitHub Pages from the `main` branch works as is. A custom domain such as `devotions.dreamcolumbia.com` can be pointed at it the same way `service.dreamcolumbia.com` points at the liturgy page.
+Static site, no build step. GitHub Pages from the `main` branch works as is. A custom domain such as `devotion.dreamcolumbia.com` can be pointed at it the same way `service.dreamcolumbia.com` points at the liturgy page.
 
 ## Sources
 
