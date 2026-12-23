@@ -179,8 +179,7 @@ a{color:inherit}
 .day-collect{margin:0 0 1.6rem;padding:1.1rem 1.2rem;border:1px solid var(--rule);border-left:3px solid var(--rubric)}
 .day-collect .collect{font-size:1rem}
 .day-collect .source-note{margin-top:.7rem}
-.psalms{margin:0 0 1.2rem;color:var(--muted);font-style:italic}
-.psalms a{text-decoration:none;border-bottom:1px solid var(--rule-strong)}
+.psalms{margin:0}
 .reading{padding:.9rem 0;border-top:1px solid var(--rule)}
 .reading:first-of-type{border-top:none;padding-top:0}
 .reading-kind{
@@ -394,15 +393,18 @@ footer{
         html += '</div>';
       });
       if (day.psalms && (has(day.psalms.morning) || has(day.psalms.evening))){
-        html += '<p class="psalms">';
-        if (has(day.psalms.morning))
-          html += 'Morning Psalms: <a href="' + bibleUrl("Psalm " + day.psalms.morning) +
-                  '" target="_blank" rel="noopener">' + esc(day.psalms.morning) + '</a>';
-        if (has(day.psalms.morning) && has(day.psalms.evening)) html += '<br>';
-        if (has(day.psalms.evening))
-          html += 'Evening Psalms: <a href="' + bibleUrl("Psalm " + day.psalms.evening) +
-                  '" target="_blank" rel="noopener">' + esc(day.psalms.evening) + '</a>';
-        html += '</p>';
+        html += '<div class="psalms">';
+        [["Morning Psalms", day.psalms.morning],
+         ["Evening Psalms", day.psalms.evening]].forEach(function(p){
+          if (!has(p[1])) return;
+          var ref = "Psalm " + p[1];
+          html += '<div class="reading"><p class="reading-kind">' + esc(p[0]) + '</p>' +
+                  '<p class="reading-ref"><a href="' + bibleUrl(ref) +
+                  '" target="_blank" rel="noopener">' + esc(ref) + '</a>' +
+                  '<a class="read-link" href="' + bibleUrl(ref) +
+                  '" target="_blank" rel="noopener">Read</a></p></div>';
+        });
+        html += '</div>';
       }
       (day.readings || []).forEach(function(r){
         html += '<div class="reading">';
