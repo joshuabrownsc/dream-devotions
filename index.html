@@ -127,6 +127,7 @@ a{color:inherit}
 }
 .masthead-rule{width:44px;height:1px;background:var(--rule-strong);margin:1.75rem auto 0}
 .intro{font-style:italic;color:var(--muted);margin:1.4rem auto 0;max-width:30rem}
+.significance{margin:1.6rem auto 0;max-width:32rem;text-align:left;line-height:1.75}
 
 /* ---------- sections ---------- */
 .movement{
@@ -175,6 +176,9 @@ a{color:inherit}
   font-family:var(--display);font-weight:400;font-size:1.55rem;
   line-height:1.18;margin:0 0 .3rem;
 }
+.day-collect{margin:0 0 1.6rem;padding:1.1rem 1.2rem;border:1px solid var(--rule);border-left:3px solid var(--rubric)}
+.day-collect .collect{font-size:1rem}
+.day-collect .source-note{margin-top:.7rem}
 .psalms{margin:0 0 1.2rem;color:var(--muted);font-style:italic}
 .psalms a{text-decoration:none;border-bottom:1px solid var(--rule-strong)}
 .reading{padding:.9rem 0;border-top:1px solid var(--rule)}
@@ -347,6 +351,7 @@ footer{
     if (has(WEEK.season)) html += '<p class="season">' + esc(WEEK.season) + '</p>';
     html += '<h1>This Week\'s Readings</h1><div class="masthead-rule"></div>';
     if (has(WEEK.intro)) html += '<p class="intro">' + esc(WEEK.intro) + '</p>';
+    if (has(WEEK.significance)) html += '<p class="significance">' + esc(WEEK.significance) + '</p>';
     html += '</header>';
 
     var n = 0;
@@ -367,6 +372,15 @@ footer{
         sectionHead(n, day.day, isToday ? "Today" : "");
       if (has(day.label)) html += '<h3 class="day-label">' + esc(day.label) + '</h3>';
       if (has(day.dateLabel)) html += '<p class="rubric">' + esc(day.dateLabel) + '</p>';
+      if (has(day.collectsNote)) html += '<p class="rubric">' + esc(day.collectsNote) + '</p>';
+      (day.collects || []).forEach(function(c){
+        if (!has(c.text)) return;
+        html += '<div class="day-collect">';
+        if (has(c.title)) html += '<p class="reference">' + esc(c.title) + '</p>';
+        html += '<p class="collect">' + esc(c.text) + '<span class="amen">Amen.</span></p>';
+        if (has(c.source)) html += '<p class="source-note">' + esc(c.source) + '</p>';
+        html += '</div>';
+      });
       if (day.psalms && (has(day.psalms.morning) || has(day.psalms.evening))){
         html += '<p class="psalms">';
         if (has(day.psalms.morning))
