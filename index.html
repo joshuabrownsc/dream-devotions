@@ -216,6 +216,7 @@ a{color:inherit}
 
 /* ---------- closing + footer ---------- */
 .amen-mark{text-align:center;padding:3rem 0 3.5rem;border-top:1px solid var(--rule)}
+.amen-mark img{width:34px;margin:0 auto 1.1rem;opacity:.9}
 .amen-mark p{
   font-family:var(--ui);font-size:.68rem;letter-spacing:.26em;
   text-transform:uppercase;color:var(--faint);margin:0;
@@ -224,11 +225,16 @@ footer{
   background:var(--ink);color:var(--paper);text-align:center;
   padding:3.5rem 0 calc(2.75rem + env(safe-area-inset-bottom));
 }
-.footer-name{
-  font-family:var(--display);font-size:1.9rem;margin:0 0 1.5rem;
+.footer-lockup{width:180px;margin:0 auto 1.5rem}
+.dismissal{
+  font-family:var(--body);font-style:italic;
+  font-size:1rem;line-height:1.5;
+  color:rgba(255,255,255,.72);
+  margin:0 auto 1.75rem;max-width:22rem;
 }
 .vision{
-  font-size:1.02rem;line-height:1.6;color:rgba(255,255,255,.86);
+  font-family:var(--body);font-size:1.02rem;line-height:1.6;
+  color:rgba(255,255,255,.86);
   margin:0 auto 2.5rem;max-width:26rem;
 }
 .connect-label{
@@ -246,6 +252,10 @@ footer{
   letter-spacing:.14em;text-transform:uppercase;color:var(--paper);
   text-decoration:none;padding:.55rem 1rem;
   border:1px solid rgba(255,255,255,.28);border-radius:999px;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+@media (hover:hover){
+  .social:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 }
 .colophon{
   font-family:var(--ui);font-size:.63rem;line-height:1.8;
@@ -267,7 +277,8 @@ footer{
 @media print{
   .bar{display:none!important}
   body{font-size:11pt;color:#000}
-  footer{background:none;color:#000}
+  footer{background:none;color:#000;padding:1.5rem 0 0;border-top:1px solid #999}
+  .footer-lockup{display:none}
   .vision,.colophon{color:#555}
   .socials,.connect-label{display:none}
   .movement{page-break-inside:avoid;padding:1.1rem 0}
@@ -294,7 +305,8 @@ footer{
 
 <footer>
   <div class="wrap">
-    <p class="footer-name">Dream Church</p>
+    <img class="footer-lockup" src="assets/lockup-white.png" alt="Dream Church">
+    <p class="dismissal" id="dismissal"></p>
     <p class="vision" id="vision"></p>
     <p class="connect-label">Connect with us</p>
     <div class="socials" id="socials"></div>
@@ -406,7 +418,8 @@ footer{
 
     if (has(WEEK.sourceNote))
       html += '<section class="movement"><p class="source-note">' + esc(WEEK.sourceNote) + '</p></section>';
-    html += '<div class="amen-mark"><p>' + esc(SITE.closingMark || "Go in peace") + '</p></div>';
+    html += '<div class="amen-mark"><img src="assets/crest-navy.png" alt="">' +
+            '<p>' + esc(SITE.closingMark || "Go in peace") + '</p></div>';
     return html;
   }
 
@@ -447,7 +460,8 @@ footer{
       html += '</section>';
     });
 
-    html += '<div class="amen-mark"><p>' + esc(SITE.closingMark || "Go in peace") + '</p></div>';
+    html += '<div class="amen-mark"><img src="assets/crest-navy.png" alt="">' +
+            '<p>' + esc(SITE.closingMark || "Go in peace") + '</p></div>';
     return html;
   }
 
@@ -478,6 +492,7 @@ footer{
   show(location.hash === "#resources" ? "resources" : "readings");
 
   /* ---------- footer ---------- */
+  document.getElementById("dismissal").textContent = SITE.dismissal || "";
   document.getElementById("vision").textContent = SITE.vision || "";
   document.getElementById("socials").innerHTML = (SITE.social || []).map(function(s){
     return '<a class="social" href="' + esc(s.url) + '" target="_blank" rel="noopener">' +
